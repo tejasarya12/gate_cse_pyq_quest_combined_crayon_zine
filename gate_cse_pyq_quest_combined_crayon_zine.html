@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE CSE — PYQ Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --crayon-charcoal: radial-gradient(circle at 24% 20%, rgba(45, 39, 86, 0.96), transparent 58%),
+                     radial-gradient(circle at 80% 78%, rgba(16, 15, 36, 0.98), transparent 62%),
+                     repeating-linear-gradient(12deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 6px),
+                     linear-gradient(155deg, #1a1738 0%, #111026 52%, #231d47 100%);
+
+  --crayon-paper: radial-gradient(circle at 15% 20%, rgba(255, 251, 240, 0.92), transparent 55%),
+                  radial-gradient(circle at 85% 80%, rgba(255, 214, 234, 0.65), transparent 60%),
+                  repeating-linear-gradient(-7deg, rgba(110, 88, 128, 0.05) 0px, rgba(110, 88, 128, 0.05) 2px, transparent 2px, transparent 5px),
+                  linear-gradient(160deg, #fff8ee 0%, #f9eef6 55%, #f0e6f5 100%);
+
+  --crayon-lime: radial-gradient(circle at 25% 25%, rgba(145, 255, 236, 0.92), transparent 58%),
+                 radial-gradient(circle at 78% 72%, rgba(22, 196, 166, 0.9), transparent 60%),
+                 repeating-linear-gradient(8deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 2px, rgba(12,115,98,0.1) 2px, rgba(12,115,98,0.1) 6px),
+                 linear-gradient(145deg, #38f5d6 0%, #19c7ab 55%, #2ee8ca 100%);
+
+  --crayon-yellow: radial-gradient(circle at 20% 20%, rgba(255, 252, 145, 0.95), transparent 55%),
+                   radial-gradient(circle at 80% 85%, rgba(235, 188, 8, 0.88), transparent 60%),
+                   repeating-linear-gradient(-9deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 2px, rgba(155,110,0,0.08) 2px, rgba(155,110,0,0.08) 5px),
+                   linear-gradient(150deg, #fff238 0%, #f5c600 58%, #ffe324 100%);
+
+  --crayon-red: radial-gradient(circle at 24% 22%, rgba(255, 145, 198, 0.88), transparent 55%),
+                radial-gradient(circle at 82% 78%, rgba(206, 36, 114, 0.94), transparent 62%),
+                repeating-linear-gradient(11deg, rgba(255,230,242,0.12) 0px, rgba(255,230,242,0.12) 2px, rgba(120,12,62,0.14) 2px, rgba(120,12,62,0.14) 6px),
+                linear-gradient(148deg, #ff5ca6 0%, #e03482 55%, #f74896 100%);
+
+  --crayon-orange: radial-gradient(circle at 20% 25%, rgba(255, 175, 130, 0.9), transparent 56%),
+                   radial-gradient(circle at 85% 75%, rgba(214, 78, 36, 0.9), transparent 62%),
+                   repeating-linear-gradient(-11deg, rgba(255,240,225,0.12) 0px, rgba(255,240,225,0.12) 2px, rgba(125,35,12,0.12) 2px, rgba(125,35,12,0.12) 6px),
+                   linear-gradient(145deg, #ff8559 0%, #e85d30 55%, #ff7342 100%);
+
+  --crayon-blue: radial-gradient(circle at 25% 20%, rgba(122, 148, 255, 0.88), transparent 56%),
+                 radial-gradient(circle at 80% 80%, rgba(28, 36, 148, 0.95), transparent 62%),
+                 repeating-linear-gradient(9deg, rgba(215,225,255,0.12) 0px, rgba(215,225,255,0.12) 2px, rgba(14,18,88,0.18) 2px, rgba(14,18,88,0.18) 6px),
+                 linear-gradient(150deg, #4b68ff 0%, #2737b8 58%, #394fe0 100%);
+
+  --crayon-violet: radial-gradient(circle at 22% 20%, rgba(175, 145, 255, 0.88), transparent 56%),
+                   radial-gradient(circle at 82% 80%, rgba(56, 42, 135, 0.94), transparent 62%),
+                   repeating-linear-gradient(-8deg, rgba(255,255,255,0.11) 0px, rgba(255,255,255,0.11) 2px, rgba(28,20,78,0.16) 2px, rgba(28,20,78,0.16) 6px),
+                   linear-gradient(148deg, #7a5cf5 0%, #4835a8 56%, #6246d4 100%);
+
+  --crayon-lavender: radial-gradient(circle at 25% 22%, rgba(255, 214, 238, 0.92), transparent 56%),
+                     radial-gradient(circle at 78% 78%, rgba(226, 122, 178, 0.86), transparent 62%),
+                     repeating-linear-gradient(7deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 2px, rgba(145,55,105,0.09) 2px, rgba(145,55,105,0.09) 6px),
+                     linear-gradient(150deg, #ffc2e2 0%, #f28cc2 58%, #ffa6d5 100%);
+
+  --crayon-plum: radial-gradient(circle at 25% 20%, rgba(78, 66, 148, 0.9), transparent 58%),
+                 radial-gradient(circle at 80% 80%, rgba(22, 19, 48, 0.96), transparent 62%),
+                 repeating-linear-gradient(-10deg, rgba(165,245,235,0.08) 0px, rgba(165,245,235,0.08) 2px, rgba(12,10,28,0.2) 2px, rgba(12,10,28,0.2) 6px),
+                 linear-gradient(148deg, #37306e 0%, #1b173d 58%, #292357 100%);
+
+  --crayon-teal: radial-gradient(circle at 22% 22%, rgba(155, 255, 236, 0.92), transparent 56%),
+                 radial-gradient(circle at 82% 78%, rgba(24, 188, 162, 0.9), transparent 62%),
+                 repeating-linear-gradient(10deg, rgba(255,255,255,0.13) 0px, rgba(255,255,255,0.13) 2px, rgba(12,115,98,0.12) 2px, rgba(12,115,98,0.12) 6px),
+                 linear-gradient(148deg, #4df5d8 0%, #20c4a8 56%, #34e0c2 100%);
+
+  --crayon-emerald: radial-gradient(circle at 24% 20%, rgba(128, 248, 205, 0.9), transparent 56%),
+                    radial-gradient(circle at 80% 82%, rgba(20, 152, 128, 0.92), transparent 62%),
+                    repeating-linear-gradient(-9deg, rgba(225,255,245,0.12) 0px, rgba(225,255,245,0.12) 2px, rgba(10,95,78,0.14) 2px, rgba(10,95,78,0.14) 6px),
+                    linear-gradient(148deg, #3ce0be 0%, #18a68a 58%, #28c7a7 100%);
+
+  --crayon-neon-green: radial-gradient(circle at 25% 20%, rgba(150, 255, 224, 0.92), transparent 56%),
+                       radial-gradient(circle at 80% 80%, rgba(24, 198, 152, 0.9), transparent 62%),
+                       repeating-linear-gradient(8deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 2px, rgba(10,115,85,0.14) 2px, rgba(10,115,85,0.14) 6px),
+                       linear-gradient(148deg, #4df7c9 0%, #1cc79a 58%, #32e3b4 100%);
+
+  --crayon-ice-blue: radial-gradient(circle at 22% 20%, rgba(215, 248, 255, 0.94), transparent 56%),
+                     radial-gradient(circle at 82% 80%, rgba(132, 184, 245, 0.88), transparent 62%),
+                     repeating-linear-gradient(-7deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0.15) 2px, rgba(65,105,165,0.1) 2px, rgba(65,105,165,0.1) 6px),
+                     linear-gradient(150deg, #c2ecff 0%, #8ebcf2 58%, #a8d2ff 100%);
+
+  --crayon-pink: radial-gradient(circle at 24% 20%, rgba(255, 165, 212, 0.92), transparent 56%),
+                 radial-gradient(circle at 80% 82%, rgba(224, 54, 134, 0.92), transparent 62%),
+                 repeating-linear-gradient(9deg, rgba(255,235,246,0.13) 0px, rgba(255,235,246,0.13) 2px, rgba(135,25,78,0.12) 2px, rgba(135,25,78,0.12) 6px),
+                 linear-gradient(148deg, #ff78bd 0%, #e63e8c 58%, #fa5ca7 100%);
+
+  --crayon-white-chalk: radial-gradient(circle at 20% 18%, rgba(255, 253, 247, 0.96), transparent 55%),
+                        radial-gradient(circle at 82% 82%, rgba(245, 214, 232, 0.85), transparent 60%),
+                        repeating-linear-gradient(6deg, rgba(125,105,135,0.06) 0px, rgba(125,105,135,0.06) 2px, transparent 2px, transparent 5px),
+                        linear-gradient(155deg, #fffaf2 0%, #f9eef6 58%, #efe3f0 100%);
+}
+
+.crayon-svg-defs {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crayon-charcoal);
+  color: #17152e;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+select {
+  font: inherit;
+}
+
+.crayon-zine-root {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--crayon-charcoal);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.crayon-zine-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 0),
+    radial-gradient(rgba(22, 19, 48, 0.28) 1px, transparent 0),
+    repeating-linear-gradient(14deg, rgba(255, 150, 205, 0.05) 0px, rgba(255, 150, 205, 0.05) 3px, transparent 3px, transparent 9px);
+  background-size: 11px 11px, 17px 17px, 100% 100%;
+  background-position: 0 0, 5px 7px, 0 0;
+  mix-blend-mode: overlay;
+}
+
+.font-anton {
+  font-family: 'Anton', Impact, sans-serif;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.font-syne {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+}
+
+.font-marker {
+  font-family: 'Permanent Marker', cursive;
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', monospace;
+}
+
+@keyframes crayonPulseGlow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(56, 245, 214, 0.78);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 16px 3px rgba(255, 92, 166, 0.58);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(56, 245, 214, 0);
+  }
+}
+
+@keyframes achievementPop {
+  0% { transform: scale(0.92) rotate(-1deg); }
+  60% { transform: scale(1.06) rotate(1.2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.pulse-glow {
+  animation: crayonPulseGlow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ach-pop {
+  animation: achievementPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smooth-progress-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width;
+}
+
+.crayon-ink-text {
+  background: linear-gradient(135deg, #1b1738 0%, #342b66 48%, #121024 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#wax-crayon-grain);
+}
+
+.crayon-chalk-white {
+  background: linear-gradient(145deg, #fffaf2 0%, #ffe0f0 52%, #fffaf2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#wax-crayon-grain);
+}
+
+.crayon-cobalt-text {
+  background: linear-gradient(140deg, #5672ff 0%, #2130a8 52%, #6882ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 2px 2px 0 rgba(20, 17, 46, 0.3);
+  filter: url(#wax-crayon-grain);
+}
+
+.crayon-crimson-text {
+  background: linear-gradient(140deg, #ff78ba 0%, #d42878 55%, #ff5ca6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#wax-crayon-grain);
+}
+
+.crayon-sun-text {
+  background: linear-gradient(140deg, #fff666 0%, #e8b400 55%, #ffe633 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#wax-crayon-grain);
+}
+
+.crayon-emerald-text {
+  background: linear-gradient(140deg, #5ef7da 0%, #159c84 58%, #38e0c2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#wax-crayon-grain);
+}
+
+.crayon-neon-text {
+  background: linear-gradient(140deg, #6effde 0%, #18b89b 55%, #3cf0cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#wax-crayon-grain);
+}
+
+.util-bar {
+  background: var(--crayon-charcoal);
+  color: #fff8ee;
+  border-bottom: 3px solid #14122b;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  z-index: 30;
+  position: relative;
+}
+
+.util-btn {
+  border: 2.5px solid #14122b;
+  border-radius: 8px 12px 9px 11px / 11px 8px 12px 9px;
+  background: var(--crayon-white-chalk);
+  color: #14122b;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  cursor: pointer;
+  box-shadow: 2.5px 2.5px 0 rgba(16, 14, 34, 0.8);
+  filter: url(#wax-crayon-grain);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+}
+
+.util-btn:hover:not(:disabled) {
+  background: var(--crayon-lime);
+  transform: translate(-1px, -1px) rotate(-0.5deg);
+}
+
+.util-btn.import-btn {
+  background: var(--crayon-teal);
+  color: #111826;
+}
+
+.util-btn.import-btn:hover:not(:disabled) {
+  background: var(--crayon-yellow);
+}
+
+.util-btn.danger {
+  background: var(--crayon-red);
+  color: #fff8ee;
+}
+
+.util-btn.danger:hover:not(:disabled) {
+  background: var(--crayon-yellow);
+  color: #14122b;
+}
+
+.util-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  border-top: 3px solid #14122b;
+  border-left: 3px solid #14122b;
+}
+
+.poster-panel {
+  border-right: 3px solid #14122b;
+  border-bottom: 3px solid #14122b;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-span-2 {
+  grid-column: span 2;
+}
+
+.crayon-dots {
+  background-image:
+    radial-gradient(rgba(20, 17, 46, 0.42) 1.4px, transparent 1.4px),
+    radial-gradient(rgba(255, 248, 238, 0.3) 1px, transparent 1px);
+  background-size: 8px 8px, 13px 13px;
+  background-position: 0 0, 4px 6px;
+}
+
+.starburst-12 {
+  clip-path: polygon(
+    50% 0%, 61% 14%, 78% 4%, 81% 21%, 98% 21%, 90% 37%,
+    100% 52%, 87% 63%, 95% 80%, 78% 82%, 75% 99%, 59% 89%,
+    46% 100%, 36% 86%, 19% 93%, 18% 76%, 1% 72%, 11% 56%,
+    0% 41%, 15% 32%, 10% 15%, 27% 17%, 34% 2%
+  );
+}
+
+.weekly-crayon-cols {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 82px;
+  padding-top: 4px;
+}
+
+.weekly-col-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+
+.weekly-stack-bar {
+  width: 100%;
+  max-width: 28px;
+  height: 6px;
+  border: 2px solid #14122b;
+  border-radius: 6px 8px 5px 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--crayon-white-chalk);
+  filter: url(#wax-crayon-grain);
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.weekly-band-1 { flex: 1; background: var(--crayon-red); }
+.weekly-band-2 { flex: 1; background: var(--crayon-lavender); }
+.weekly-band-3 { flex: 1; background: var(--crayon-yellow); }
+.weekly-band-4 { flex: 1; background: var(--crayon-lime); }
+
+.bombay-q-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  position: relative;
+  z-index: 3;
+}
+
+.bombay-q-cell input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bombay-q-cell label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  background: var(--crayon-white-chalk);
+  border: 2.5px solid #14122b;
+  border-radius: 7px 11px 8px 10px / 10px 7px 11px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #14122b;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(20, 17, 46, 0.75);
+  filter: url(#wax-crayon-grain);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease;
+}
+
+.bombay-q-cell label:hover {
+  background: var(--crayon-yellow);
+  transform: translate(-1px, -1px) rotate(-0.8deg);
+  box-shadow: 3px 3px 0 rgba(20, 17, 46, 0.88);
+}
+
+.bombay-q-cell input:checked + label {
+  background: var(--crayon-emerald);
+  color: #111826;
+  font-weight: 800;
+  transform: scale(0.98);
+}
+
+.bombay-q-cell input:checked + label::after {
+  content: "✓";
+  margin-left: 3px;
+  font-size: 11px;
+}
+
+.bombay-q-cell input:focus-visible + label {
+  outline: 3px solid #ff5ca6;
+  outline-offset: 2px;
+}
+
+.loker-year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  position: relative;
+  z-index: 3;
+}
+
+.loker-year-btn {
+  text-align: left;
+  padding: 7px 9px;
+  background: var(--crayon-white-chalk);
+  border: 2.5px solid #14122b;
+  border-radius: 8px 12px 9px 11px / 11px 8px 12px 9px;
+  box-shadow: 2px 2px 0 rgba(20, 17, 46, 0.78);
+  filter: url(#wax-crayon-grain);
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease;
+}
+
+.loker-year-btn:hover {
+  background: var(--crayon-yellow);
+  transform: translate(-1px, -1px);
+}
+
+.loker-year-btn.active-yr {
+  background: var(--crayon-blue);
+  color: #fff8ee;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 14, 34, 0.82);
+  display: none;
+  place-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-overlay.open {
+  display: grid;
+}
+
+.toast-pill {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--crayon-charcoal);
+  color: #38f5d6;
+  border: 3px solid #ff5ca6;
+  border-radius: 10px 14px 11px 13px / 13px 10px 14px 11px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 rgba(255, 242, 56, 0.85);
+  filter: url(#wax-crayon-grain);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+  z-index: 95;
+}
+
+.toast-pill.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1120px) {
+  .collage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .poster-span-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 740px) {
+  .collage-grid {
+    grid-template-columns: 1fr;
+  }
+  .poster-span-2 {
+    grid-column: span 1;
+  }
+  .bombay-q-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<svg class="crayon-svg-defs" aria-hidden="true">
+  <defs>
+    <filter id="wax-crayon-grain" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.045 0.085"
+        numOctaves="4"
+        seed="17"
+        result="noise"
+      />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="3.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="displaced"
+      />
+      <feTurbulence
+        type="turbulence"
+        baseFrequency="0.65"
+        numOctaves="2"
+        seed="9"
+        result="chalkGrain"
+      />
+      <feColorMatrix
+        type="matrix"
+        values="0 0 0 0 0.08
+                0 0 0 0 0.07
+                0 0 0 0 0.09
+                0 0 0 0.14 0"
+        in="chalkGrain"
+        result="scuffTint"
+      />
+      <feComposite in="scuffTint" in2="displaced" operator="over" />
+    </filter>
+
+    <filter id="smudge-stroke-heavy" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.06 0.12"
+        numOctaves="3"
+        seed="31"
+        result="smudgeNoise"
+      />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="smudgeNoise"
+        scale="4.5"
+        xChannelSelector="R"
+        yChannelSelector="B"
+      />
+    </filter>
+  </defs>
+</svg>
+
+<div class="crayon-zine-root">
+
+  <input
+    id="importFileInput"
+    type="file"
+    accept="application/json,.json"
+    style="display: none;"
+    aria-label="Import JSON backup file"
+  >
+
+  <!-- TOP UTILITY BAR -->
+  <header class="util-bar">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <span
+        class="font-anton"
+        style="
+          background: var(--crayon-lime);
+          color: #14122b;
+          padding: 3px 11px;
+          font-size: 17px;
+          letter-spacing: 0.8px;
+          border: 2px solid #14122b;
+          border-radius: 6px 10px 7px 9px;
+          filter: url(#wax-crayon-grain);
+        "
+      >
+        GATE CSE — PYQ QUEST
+      </span>
+      <span
+        style="
+          background: var(--crayon-yellow);
+          color: #14122b;
+          padding: 3px 9px;
+          font-size: 11px;
+          font-weight: 700;
+          border: 2px solid #14122b;
+          border-radius: 8px 6px 9px 7px;
+          filter: url(#wax-crayon-grain);
+        "
+      >
+        2006 — 2026 · 21 YEARS
+      </span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <span
+        id="saveLabel"
+        style="
+          background: var(--crayon-pink);
+          color: #fff8ee;
+          border: 2px solid #14122b;
+          border-radius: 8px 10px 8px 10px;
+          padding: 4px 10px;
+          font-size: 10.5px;
+          font-weight: 700;
+          filter: url(#wax-crayon-grain);
+        "
+      >
+        ● SAVED LOCALLY
+      </span>
+      <button type="button" class="util-btn import-btn" id="importBackupBtn">
+        Import Backup
+      </button>
+      <button type="button" class="util-btn" id="exportBackupBtn">
+        Export Backup
+      </button>
+      <button type="button" class="util-btn danger" id="resetBtn">
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- FLUSH 3-COLUMN SMUDGED CRAYON POSTER COLLAGE -->
+  <main class="collage-grid">
+
+    <!-- POSTER 1: TORN-PAPER RIPPED CRAYON COLLAGE -->
+    <section
+      class="poster-panel"
+      aria-label="Poster 1: GATE CSE Quest Overview"
+      style="background: var(--crayon-charcoal); justify-content: space-between;"
+    >
+      <div
+        style="
+          background: var(--crayon-lime);
+          padding: 18px 18px 22px;
+          position: relative;
+          border-bottom: 2px solid rgba(20,17,46,0.35);
+        "
+      >
+        <div
+          class="crayon-dots"
+          style="position: absolute; top: 0; right: 0; width: 95px; height: 68px; opacity: 0.55;"
+        ></div>
+        <div
+          class="font-anton crayon-cobalt-text"
+          style="font-size: clamp(42px, 4.4vw, 58px); line-height: 0.88; position: relative; z-index: 2;"
+        >
+          GATE CSE
+        </div>
+        <svg
+          viewBox="0 0 400 22"
+          preserveAspectRatio="none"
+          filter="url(#smudge-stroke-heavy)"
+          style="position: absolute; bottom: -1px; left: 0; width: 100%; height: 17px; display: block;"
+        >
+          <polygon
+            fill="#171533"
+            points="0,22 0,8 22,14 45,4 72,15 104,6 135,16 168,5 198,14 234,3 268,15 302,6 336,15 370,4 400,12 400,22"
+          />
+          <polygon
+            fill="#5e43d4"
+            points="0,22 0,13 26,18 52,9 82,19 114,11 146,20 176,10 212,18 244,8 278,19 314,11 348,19 378,9 400,16 400,22"
+          />
+        </svg>
+      </div>
+
+      <div style="background: var(--crayon-violet); padding: 16px 18px 22px; position: relative;">
+        <span
+          class="font-marker crayon-sun-text"
+          style="position: absolute; top: 8px; right: 14px; font-size: 18px; transform: rotate(-10deg);"
+        >
+          ⚡ +10 XP!
+        </span>
+        <div
+          class="font-anton crayon-chalk-white"
+          style="font-size: clamp(40px, 4.2vw, 54px); line-height: 0.9;"
+        >
+          PYQ QUEST
+        </div>
+        <svg
+          viewBox="0 0 400 22"
+          preserveAspectRatio="none"
+          filter="url(#smudge-stroke-heavy)"
+          style="position: absolute; bottom: -1px; left: 0; width: 100%; height: 17px; display: block;"
+        >
+          <polygon
+            fill="#fff8ee"
+            points="0,22 0,7 30,15 62,4 95,16 130,6 164,15 196,4 230,15 266,5 298,16 334,6 368,14 400,5 400,22"
+          />
+          <polygon
+            fill="#f24494"
+            points="0,22 0,12 34,19 68,9 102,20 138,11 170,19 204,9 238,19 274,10 308,20 342,11 374,18 400,11 400,22"
+          />
+        </svg>
+      </div>
+
+      <div
+        style="
+          background: var(--crayon-red);
+          padding: 16px 18px 18px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 12px;
+        "
+      >
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div
+            class="font-anton crayon-sun-text"
+            style="font-size: clamp(36px, 3.8vw, 48px); line-height: 0.92;"
+          >
+            EVERY TICK?
+          </div>
+          <span
+            class="crayon-ink-text"
+            style="
+              background: var(--crayon-teal);
+              border: 2.5px solid #14122b;
+              border-radius: 8px 11px 7px 10px;
+              padding: 4px 9px;
+              font-weight: 800;
+              font-size: 11px;
+              box-shadow: 3px 3px 0 rgba(20,17,46,0.78);
+              filter: url(#wax-crayon-grain);
+            "
+          >
+            21 YRS
+          </span>
+        </div>
+
+        <div id="eraPillsContainer" style="display: flex; flex-wrap: wrap; gap: 6px;" role="tablist" aria-label="Era filter"></div>
+
+        <div
+          id="xpPulseBox"
+          style="
+            background: var(--crayon-white-chalk);
+            border: 2.5px solid #14122b;
+            border-radius: 9px 12px 8px 11px;
+            padding: 7px 10px;
+            box-shadow: 3px 3px 0 rgba(20,17,46,0.78);
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 4px;">
+            <span class="crayon-ink-text" id="lvlProgressLabel">LVL 1 PROGRESS</span>
+            <span class="crayon-ink-text" id="lvlXpFraction">0 / 100 XP</span>
+          </div>
+          <div style="height: 11px; background: var(--crayon-charcoal); padding: 1px; border-radius: 5px; overflow: hidden;">
+            <div id="lvlProgressBar" class="smooth-progress-fill" style="background: var(--crayon-lime);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER 2: SMUDGED INDIGO-CHARCOAL & PAINT-SPLASH TELEMETRY -->
+    <section
+      class="poster-panel"
+      aria-label="Poster 2: Geometric Explosion Telemetry"
+      style="background: var(--crayon-charcoal); color: #fff8ee; padding: 18px; justify-content: space-between;"
+    >
+      <svg
+        viewBox="0 0 360 360"
+        preserveAspectRatio="none"
+        filter="url(#wax-crayon-grain)"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.85; pointer-events: none;"
+      >
+        <path
+          d="M35,28 C95,12 115,68 85,105 C62,135 128,158 158,125 C185,95 225,135 195,185 L220,260 L140,220 Z"
+          fill="#ff85c2"
+        />
+        <polygon points="220,275 160,115 205,105" fill="#ff724c" />
+        <polygon points="220,275 215,85 255,95" fill="#fff033" />
+        <polygon points="220,275 265,115 298,145" fill="#ff5da2" />
+        <polygon points="220,275 110,185 135,145" fill="#3a52e8" />
+        <polygon points="220,275 295,185 320,225" fill="#2ef2d0" />
+        <circle cx="235" cy="272" r="14" fill="#fff033" stroke="#14122b" strokeWidth="2" />
+        <circle cx="70" cy="175" r="10" fill="#ff724c" />
+        <path d="M40,295 Q95,245 155,295 T275,295 L360,360 L0,360 Z" fill="#fff8ee" />
+      </svg>
+
+      <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;">
+        <span
+          style="
+            background: var(--crayon-charcoal);
+            color: #38f5d6;
+            border: 2px solid #38f5d6;
+            border-radius: 7px 10px 8px 9px;
+            padding: 3px 9px;
+            font-size: 10.5px;
+            font-weight: 700;
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          ✦ LIVE PYQ TELEMETRY
+        </span>
+        <span id="topStreakText" class="crayon-sun-text" style="font-size: 11px; font-weight: 800;">
+          0D STREAK
+        </span>
+      </div>
+
+      <div
+        style="
+          position: relative;
+          z-index: 2;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          margin: 12px 0;
+        "
+      >
+        <div
+          style="
+            background: var(--crayon-charcoal);
+            border: 2.5px solid #38f5d6;
+            border-radius: 8px 12px 9px 11px;
+            padding: 10px;
+            box-shadow: 3px 3px 0 rgba(56, 245, 214, 0.75);
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          <div style="font-size: 10px; font-weight: 700; color: #38f5d6;">COMPLETED PYQS</div>
+          <div id="animCompletedVal" class="font-anton crayon-chalk-white" style="font-size: 34px; line-height: 1.05;">0</div>
+          <div id="totalQuestionsSub" style="font-size: 10.5px; color: #f5d8ea;">Of 1,365 total</div>
+        </div>
+
+        <div
+          style="
+            background: var(--crayon-blue);
+            border: 2.5px solid #fff8ee;
+            border-radius: 11px 8px 12px 9px;
+            padding: 10px;
+            box-shadow: 3px 3px 0 rgba(255, 248, 238, 0.78);
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          <div style="font-size: 10px; font-weight: 700; color: #fff238;">OVERALL %</div>
+          <div id="animPercentageVal" class="font-anton crayon-chalk-white" style="font-size: 34px; line-height: 1.05;">0%</div>
+          <div style="font-size: 10.5px; color: #e8eeff;">All active slots</div>
+        </div>
+
+        <div
+          style="
+            background: var(--crayon-orange);
+            border: 2.5px solid #14122b;
+            border-radius: 9px 11px 8px 12px;
+            padding: 10px;
+            box-shadow: 3px 3px 0 rgba(20,17,46,0.8);
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          <div class="crayon-ink-text" style="font-size: 10px; font-weight: 800;">TOTAL XP</div>
+          <div id="animXpVal" class="font-anton crayon-ink-text" style="font-size: 34px; line-height: 1.05;">0</div>
+          <div class="crayon-ink-text" style="font-size: 10.5px; font-weight: 700;">+10 XP / solved</div>
+        </div>
+
+        <div
+          style="
+            background: var(--crayon-teal);
+            border: 2.5px solid #14122b;
+            border-radius: 12px 9px 11px 8px;
+            padding: 10px;
+            box-shadow: 3px 3px 0 rgba(20,17,46,0.8);
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          <div class="crayon-ink-text" style="font-size: 10px; font-weight: 800;">YEARS &amp; STREAK</div>
+          <div id="yearsExploredVal" class="font-anton crayon-ink-text" style="font-size: 34px; line-height: 1.05;">0/21</div>
+          <div id="yearsStreakSub" class="crayon-ink-text" style="font-size: 10.5px; font-weight: 700;">0 days active</div>
+        </div>
+      </div>
+
+      <div
+        style="
+          position: relative;
+          z-index: 2;
+          background: var(--crayon-paper);
+          color: #14122b;
+          border: 2px solid #14122b;
+          border-radius: 8px 11px 7px 10px;
+          padding: 7px 10px;
+          filter: url(#wax-crayon-grain);
+        "
+      >
+        <div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; margin-bottom: 3px;">
+          <span class="crayon-ink-text">7-DAY ACTIVITY</span>
+          <span id="recentActiveDaysLabel" class="crayon-crimson-text">0/7 ACTIVE</span>
+        </div>
+        <div id="weeklyCrayonCols" class="weekly-crayon-cols"></div>
+      </div>
+    </section>
+
+    <!-- POSTER 3: SMUDGED KAIJU RANK & LEVEL POSTER -->
+    <section
+      class="poster-panel"
+      aria-label="Poster 3: Swiss Bauhaus Rank & Level Poster"
+      style="background: var(--crayon-white-chalk);"
+    >
+      <div style="display: grid; grid-template-columns: 0.9fr 1.4fr 0.45fr; border-bottom: 3px solid #14122b;">
+        <div style="background: var(--crayon-yellow); border-right: 3px solid #14122b; position: relative; min-height: 125px;">
+          <svg viewBox="0 0 100 120" preserveAspectRatio="none" filter="url(#wax-crayon-grain)" style="width: 100%; height: 100%; display: block;">
+            <polygon points="0,60 100,0 100,15" fill="#ff5ca6" />
+            <polygon points="0,60 100,28 100,44" fill="#ff5ca6" />
+            <polygon points="0,60 100,56 100,72" fill="#ff5ca6" />
+            <polygon points="0,60 100,84 100,100" fill="#ff5ca6" />
+            <polygon points="0,60 100,110 100,120" fill="#ff5ca6" />
+          </svg>
+        </div>
+
+        <div
+          style="
+            background: var(--crayon-plum);
+            padding: 12px;
+            border-right: 3px solid #14122b;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+          "
+        >
+          <div class="font-anton crayon-sun-text" style="font-size: 24px; line-height: 0.95;">
+            21° EDITION
+            <br>
+            GATE CSE
+            <br>
+            RANKING
+          </div>
+        </div>
+
+        <div
+          style="
+            background: var(--crayon-charcoal);
+            color: #fff8ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 6px 2px;
+          "
+        >
+          LEVEL &amp; XP SYSTEM
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 0.9fr 1.4fr 0.45fr; border-bottom: 3px solid #14122b;">
+        <div
+          style="
+            background: var(--crayon-blue);
+            border-right: 3px solid #14122b;
+            display: grid;
+            place-items: center;
+            padding: 10px;
+          "
+        >
+          <svg viewBox="0 0 60 60" width="44" height="44" filter="url(#wax-crayon-grain)">
+            <g stroke="#fff238" strokeWidth="9" strokeLinecap="butt">
+              <line x1="30" y1="4" x2="30" y2="56" />
+              <line x1="4" y1="30" x2="56" y2="30" />
+              <line x1="11" y1="11" x2="49" y2="49" />
+              <line x1="49" y1="11" x2="11" y2="49" />
+            </g>
+          </svg>
+        </div>
+
+        <div
+          style="
+            background: var(--crayon-teal);
+            border-right: 3px solid #14122b;
+            position: relative;
+            overflow: hidden;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+          "
+        >
+          <svg
+            viewBox="0 0 160 80"
+            filter="url(#wax-crayon-grain)"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55;"
+          >
+            <circle cx="80" cy="0" r="24" fill="none" stroke="#ff5ca6" strokeWidth="5" />
+            <circle cx="80" cy="0" r="40" fill="none" stroke="#ff5ca6" strokeWidth="5" />
+            <circle cx="80" cy="0" r="56" fill="none" stroke="#ff5ca6" strokeWidth="5" />
+            <circle cx="80" cy="0" r="72" fill="none" stroke="#ff5ca6" strokeWidth="5" />
+          </svg>
+          <div id="rankTitleLabel" class="crayon-ink-text" style="position: relative; z-index: 2; font-weight: 800; font-size: 11px; text-transform: uppercase;">
+            ROOKIE ANALYST
+          </div>
+          <div id="levelBadgeLabel" class="font-anton crayon-ink-text" style="position: relative; z-index: 2; font-size: 26px; line-height: 1;">
+            LVL 01
+          </div>
+        </div>
+
+        <div class="crayon-ink-text" style="background: var(--crayon-white-chalk); display: grid; place-items: center; font-size: 28px; font-weight: 900;">
+          ↘
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 0.9fr 1fr 0.85fr; flex: 1;">
+        <div style="background: var(--crayon-white-chalk); border-right: 3px solid #14122b; padding: 10px; display: flex; flex-direction: column; justify-content: center;">
+          <div class="font-anton crayon-ink-text" style="font-size: 22px; line-height: 0.95;">
+            2006
+            <br>
+            TO 26
+          </div>
+          <div class="crayon-ink-text" style="font-size: 9.5px; font-weight: 700; margin-top: 4px;">ACTIVE SYLLABUS</div>
+        </div>
+
+        <div style="background: var(--crayon-red); border-right: 3px solid #14122b; padding: 10px; display: flex; flex-direction: column; justify-content: center;">
+          <div class="crayon-chalk-white" style="font-size: 9.5px; font-weight: 700;">NEXT LEVEL</div>
+          <div id="nextLevelXpVal" class="font-anton crayon-chalk-white" style="font-size: 22px; line-height: 1.05;">100 XP</div>
+          <div id="nextLevelSub" class="crayon-chalk-white" style="font-size: 9.5px; font-weight: 700;">TO LVL 2</div>
+        </div>
+
+        <div style="background: var(--crayon-lavender); padding: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+          <div class="crayon-ink-text" style="font-size: 9.5px; font-weight: 800;">CLAIMED</div>
+          <div id="claimedMissionsVal" class="font-anton crayon-cobalt-text" style="font-size: 22px; line-height: 1.05;">0/6</div>
+          <div class="crayon-ink-text" style="font-size: 9.5px; font-weight: 700;">MISSIONS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER 4: SMUDGED CORAL-ORANGE & BUBBLEGUM-PINK SELECTOR -->
+    <section
+      class="poster-panel"
+      aria-label="Poster 4: Year and Paper Selector"
+      style="
+        background: linear-gradient(90deg, #ff724c 0%, #ff8866 64%, #ff5da2 64%, #ff85c2 100%);
+        padding: 20px;
+        justify-content: space-between;
+        gap: 16px;
+      "
+    >
+      <div class="crayon-dots" style="position: absolute; inset: 0; opacity: 0.16; pointer-events: none;"></div>
+
+      <div style="position: relative; z-index: 2;">
+        <div
+          class="font-syne crayon-ink-text"
+          style="font-size: clamp(46px, 5vw, 66px); line-height: 0.88; letter-spacing: -2.5px;"
+        >
+          pyq
+          <br>
+          quest
+        </div>
+      </div>
+
+      <div style="position: relative; z-index: 2; padding: 16px 14px;">
+        <svg
+          viewBox="0 0 300 210"
+          preserveAspectRatio="none"
+          filter="url(#wax-crayon-grain)"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"
+        >
+          <path
+            d="M35,25 C85,-5 165,10 235,22 C285,30 305,85 280,135 C255,185 185,205 110,195 C45,185 -10,145 10,85 C20,55 15,38 35,25 Z"
+            fill="#231d47"
+          />
+        </svg>
+
+        <div style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select
+              id="yearSelect"
+              aria-label="Select GATE year"
+              style="
+                flex: 1;
+                min-width: 100px;
+                background: var(--crayon-yellow);
+                color: #14122b;
+                border: 2.5px solid #14122b;
+                border-radius: 8px 11px 7px 10px;
+                padding: 8px 12px;
+                font-weight: 800;
+                font-size: 14px;
+                box-shadow: 3px 3px 0 rgba(20,17,46,0.8);
+                filter: url(#wax-crayon-grain);
+                cursor: pointer;
+              "
+            ></select>
+
+            <select
+              id="paperSelect"
+              aria-label="Select paper set"
+              style="
+                flex: 1;
+                min-width: 100px;
+                background: var(--crayon-white-chalk);
+                color: #14122b;
+                border: 2.5px solid #14122b;
+                border-radius: 10px 7px 11px 8px;
+                padding: 8px 12px;
+                font-weight: 800;
+                font-size: 14px;
+                box-shadow: 3px 3px 0 rgba(20,17,46,0.8);
+                filter: url(#wax-crayon-grain);
+                cursor: pointer;
+              "
+            ></select>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button
+              type="button"
+              id="addSet2Btn"
+              class="util-btn"
+              style="flex: 1; background: var(--crayon-lime); padding: 8px 10px; font-size: 11.5px;"
+            >
+              + Add Set 2
+            </button>
+            <button
+              type="button"
+              id="clearPaperBtn"
+              class="util-btn"
+              style="flex: 1; padding: 8px 10px; font-size: 11.5px;"
+            >
+              Clear Ticks
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="position: relative; z-index: 2;">
+        <div
+          id="activePaperSolvedText"
+          class="font-syne crayon-sun-text"
+          style="font-size: clamp(28px, 3.2vw, 38px); line-height: 0.94; letter-spacing: -1.5px;"
+        >
+          active paper
+          <br>
+          0/65 solved
+        </div>
+        <div
+          id="activePaperSubLabel"
+          class="crayon-ink-text"
+          style="margin-top: 6px; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;"
+        >
+          2026 · Set 1
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER 5 & 6: SMUDGED CRAYON QUESTION CHECKLIST -->
+    <section
+      id="checklistSection"
+      class="poster-panel poster-span-2"
+      aria-label="Poster 5 and 6: Question Checklist"
+      style="background: var(--crayon-paper); padding: 22px 24px; justify-content: space-between;"
+    >
+      <svg
+        viewBox="0 0 400 400"
+        filter="url(#wax-crayon-grain)"
+        style="
+          position: absolute;
+          top: 50%;
+          left: 52%;
+          transform: translate(-50%, -50%);
+          width: min(440px, 85%);
+          height: min(440px, 85%);
+          opacity: 0.24;
+          pointer-events: none;
+          z-index: 1;
+        "
+      >
+        <path
+          d="M200,25 C225,25 222,95 248,108 C275,120 335,70 352,92 C370,115 305,165 312,195 C318,225 388,242 380,270 C372,298 302,272 280,295 C258,318 288,382 260,390 C232,398 212,330 182,330 C152,330 125,395 98,382 C72,370 112,308 92,285 C72,262 12,285 6,256 C0,228 68,215 75,185 C82,155 22,108 42,85 C62,62 118,118 145,105 C172,92 175,25 200,25 Z"
+          fill="#ff5da2"
+        />
+      </svg>
+
+      <div
+        style="
+          position: relative;
+          z-index: 3;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 14px;
+        "
+      >
+        <div>
+          <h2
+            id="archiveHeadline"
+            class="crayon-ink-text"
+            style="
+              margin: 0;
+              font-family: 'Space Grotesk', sans-serif;
+              font-weight: 700;
+              font-size: clamp(24px, 3vw, 34px);
+              line-height: 0.96;
+              letter-spacing: -1px;
+              text-transform: uppercase;
+            "
+          >
+            THE GATE CSE
+            <br>
+            ARCHIVE OF <span class="crayon-emerald-text">*</span>
+            <br>
+            65 QUESTIONS
+          </h2>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: "column"; gap: 5px;">
+            <span
+              class="crayon-ink-text"
+              style="
+                background: var(--crayon-emerald);
+                border: 2.5px solid #14122b;
+                border-radius: 999px;
+                padding: 4px 12px;
+                font-size: 11px;
+                font-weight: 800;
+                transform: rotate(-3deg);
+                filter: url(#wax-crayon-grain);
+              "
+            >
+              +10 XP / TICK →
+            </span>
+            <span
+              id="currentPaperPill"
+              class="crayon-chalk-white"
+              style="
+                background: var(--crayon-emerald);
+                border: 2.5px solid #14122b;
+                border-radius: 999px;
+                padding: 3px 12px;
+                font-size: 10.5px;
+                font-weight: 800;
+                transform: rotate(2deg);
+                text-align: center;
+                filter: url(#wax-crayon-grain);
+              "
+            >
+              SET 1
+            </span>
+          </div>
+
+          <div
+            id="pixelYearSplit"
+            class="font-pixel crayon-ink-text"
+            style="
+              font-size: 26px;
+              line-height: 0.95;
+              font-weight: 700;
+              border-left: 3px solid #14122b;
+              padding-left: 10px;
+            "
+          >
+            20—
+            <br>
+            26
+          </div>
+        </div>
+      </div>
+
+      <div id="paperPulseBox" style="position: relative; z-index: 3; margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">
+          <span id="checklistMetaLeft" class="crayon-ink-text">01 / QUESTION CHECKLIST (2026 · Set 1)</span>
+          <span id="checklistMetaRight" class="crayon-ink-text">0 / 65 COMPLETED (0%)</span>
+        </div>
+        <div
+          style="
+            height: 11px;
+            background: var(--crayon-white-chalk);
+            border: 2px solid #14122b;
+            border-radius: 6px;
+            overflow: hidden;
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          <div id="paperProgressBar" class="smooth-progress-fill" style="background: var(--crayon-emerald);"></div>
+        </div>
+      </div>
+
+      <div id="bombayQuestionGrid" class="bombay-q-grid"></div>
+
+      <div
+        class="crayon-ink-text"
+        style="
+          position: relative;
+          z-index: 3;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 12px;
+          margin-top: 12px;
+          padding-top: 8px;
+          border-top: 2px dashed #14122b;
+          font-size: 11px;
+          font-weight: 700;
+        "
+      >
+        <span style="display: inline-flex; align-items: center; gap: 6px;">
+          <i
+            style="
+              width: 11px;
+              height: 11px;
+              background: var(--crayon-emerald);
+              border: 2px solid #14122b;
+              display: inline-block;
+            "
+          ></i>
+          COMPLETED &amp; ANALYSED
+        </span>
+        <span>EMPTY = PENDING · CLICK AGAIN TO UNDO</span>
+      </div>
+    </section>
+
+    <!-- POSTER 7: SMUDGED ICE-CYAN & MINT-NEON MISSIONS & ACHIEVEMENTS -->
+    <section
+      class="poster-panel"
+      aria-label="Poster 7: Quest Missions and Achievements"
+      style="background: var(--crayon-charcoal);"
+    >
+      <div
+        style="
+          background: var(--crayon-ice-blue);
+          padding: 18px;
+          position: relative;
+          border-bottom: 3px solid #14122b;
+          overflow: hidden;
+        "
+      >
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          filter="url(#wax-crayon-grain)"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"
+        >
+          <polygon points="0,0 24,50 0,100" fill="#ff5da2" />
+          <polygon points="100,0 76,50 100,100" fill="#ff5da2" />
+        </svg>
+
+        <div style="position: relative; z-index: 2;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span
+              class="crayon-chalk-white"
+              style="
+                background: var(--crayon-orange);
+                border: 2px solid #14122b;
+                border-radius: 7px 10px 8px 9px;
+                padding: 2px 9px;
+                font-size: 10.5px;
+                font-weight: 800;
+                filter: url(#wax-crayon-grain);
+              "
+            >
+              QUEST MISSIONS
+            </span>
+            <span
+              id="missionsDoneBadge"
+              class="crayon-sun-text"
+              style="
+                background: var(--crayon-charcoal);
+                border-radius: 7px 9px 7px 9px;
+                padding: 2px 9px;
+                font-size: 10.5px;
+                font-weight: 700;
+                filter: url(#wax-crayon-grain);
+              "
+            >
+              0 / 6 DONE
+            </span>
+          </div>
+
+          <div id="missionsListContainer" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
+      </div>
+
+      <div
+        style="
+          background: var(--crayon-charcoal);
+          padding: 18px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 12px;
+        "
+      >
+        <div
+          class="font-anton crayon-neon-text"
+          style="font-size: clamp(32px, 3.4vw, 42px); line-height: 0.9; letter-spacing: 1px;"
+        >
+          SOLVE
+          <br>
+          WITHOUT
+          <br>
+          LIMITS.
+        </div>
+
+        <div>
+          <div id="achievementsHeading" class="crayon-chalk-white" style="font-size: 10.5px; font-weight: 700; margin-bottom: 7px; letter-spacing: 0.8px;">
+            ★ UNLOCKED ACHIEVEMENTS (0/6)
+          </div>
+          <div id="achievementsListContainer" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER 8: SMUDGED CYAN-MINT STARBURST 21-YR ARCHIVE -->
+    <section
+      class="poster-panel"
+      aria-label="Poster 8: 21-Year Archive Starburst"
+      style="background: var(--crayon-paper); padding: 18px; justify-content: space-between;"
+    >
+      <div
+        class="starburst-12"
+        style="
+          position: absolute;
+          inset: 12px;
+          background: var(--crayon-lime);
+          filter: url(#wax-crayon-grain);
+          pointer-events: none;
+          z-index: 1;
+        "
+      ></div>
+
+      <div style="position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+        <div>
+          <div
+            class="font-anton crayon-chalk-white"
+            style="
+              display: inline-block;
+              background: var(--crayon-pink);
+              border: 2.5px solid #14122b;
+              border-radius: 8px 12px 9px 11px;
+              padding: 3px 10px;
+              font-size: 20px;
+              transform: rotate(-2deg);
+              box-shadow: 3px 3px 0 rgba(20,17,46,0.8);
+              filter: url(#wax-crayon-grain);
+            "
+          >
+            02 / 21-YEAR
+          </div>
+          <br>
+          <div
+            class="font-anton crayon-chalk-white"
+            style="
+              display: inline-block;
+              background: var(--crayon-blue);
+              border: 2.5px solid #14122b;
+              border-radius: 10px 8px 11px 7px;
+              padding: 3px 10px;
+              font-size: 20px;
+              margin-top: 4px;
+              transform: rotate(1.5deg);
+              box-shadow: 3px 3px 0 rgba(20,17,46,0.8);
+              filter: url(#wax-crayon-grain);
+            "
+          >
+            PYQ ARCHIVE
+          </div>
+        </div>
+
+        <div
+          style="
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--crayon-blue);
+            color: #fff;
+            border: 2.5px solid #14122b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Anton', sans-serif;
+            font-size: 12px;
+            line-height: 1.05;
+            transform: rotate(10deg);
+            box-shadow: 3px 3px 0 rgba(20,17,46,0.8);
+            filter: url(#wax-crayon-grain);
+            flex-shrink: 0;
+          "
+        >
+          <span>ACTIVE</span>
+          <span id="sealActiveYears" class="crayon-sun-text" style="font-size: 15px;">0/21</span>
+        </div>
+      </div>
+
+      <div id="lokerYearGrid" class="loker-year-grid" style="margin: 12px 0;"></div>
+
+      <div
+        style="
+          position: relative;
+          z-index: 3;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 10.5px;
+          font-weight: 800;
+          background: var(--crayon-white-chalk);
+          border: 2px solid #14122b;
+          border-radius: 8px 11px 7px 10px;
+          padding: 5px 9px;
+          filter: url(#wax-crayon-grain);
+        "
+      >
+        <span class="crayon-ink-text">CLICK ANY YEAR TO OPEN PAPER</span>
+        <span class="crayon-crimson-text">2006–2026</span>
+      </div>
+    </section>
+
+    <!-- POSTER 9: SMUDGED KAIJU ANALYTICS & SUMMARY -->
+    <section
+      class="poster-panel"
+      aria-label="Poster 9: Year-wise Progress and Performance Summary"
+      style="background: var(--crayon-charcoal);"
+    >
+      <div style="background: var(--crayon-paper); padding: 16px 18px; border-bottom: 3px solid #14122b;">
+        <div style="text-align: center; margin-bottom: 8px;">
+          <span class="font-marker crayon-ink-text" style="font-size: 16px;">
+            Keep Your Streak
+          </span>
+          <div
+            class="font-anton"
+            style="
+              display: flex;
+              justify-content: center;
+              flex-wrap: wrap;
+              gap: 4px;
+              font-size: 21px;
+              line-height: 1;
+              margin-top: 5px;
+            "
+          >
+            <span style="background: var(--crayon-yellow); border: 1.5px solid #14122b; border-radius: 5px 8px 6px 7px; padding: 2px 6px; filter: url(#wax-crayon-grain);">03</span>
+            <span class="crayon-chalk-white" style="background: var(--crayon-blue); border: 1.5px solid #14122b; border-radius: 7px 5px 8px 6px; padding: 2px 6px; filter: url(#wax-crayon-grain);">YEAR</span>
+            <span class="crayon-chalk-white" style="background: var(--crayon-red); border: 1.5px solid #14122b; border-radius: 6px 8px 5px 7px; padding: 2px 6px; filter: url(#wax-crayon-grain);">BY</span>
+            <span style="background: var(--crayon-lime); border: 1.5px solid #14122b; border-radius: 8px 6px 7px 5px; padding: 2px 6px; filter: url(#wax-crayon-grain);">YEAR</span>
+            <span style="background: var(--crayon-lavender); border: 1.5px solid #14122b; border-radius: 6px 7px 8px 5px; padding: 2px 6px; filter: url(#wax-crayon-grain);">STATS</span>
+          </div>
+        </div>
+
+        <div id="yearBarsScroll" style="max-height: 175px; overflow-y: auto; padding-right: 4px;"></div>
+      </div>
+
+      <div
+        style="
+          background: var(--crayon-charcoal);
+          padding: 16px 18px;
+          flex: 1;
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 10px;
+        "
+      >
+        <svg
+          viewBox="0 0 100 100"
+          filter="url(#wax-crayon-grain)"
+          style="position: absolute; top: -18; left: -18; width: 86px; height: 86px; pointer-events: none;"
+        >
+          <polygon
+            fill="#ff5da2"
+            points="50,0 60,32 95,18 70,46 100,68 65,68 74,100 46,75 20,98 30,64 0,56 32,40 16,10 44,28"
+          />
+        </svg>
+
+        <div style="position: relative; z-index: 2; padding-left: 36px;">
+          <div class="font-anton crayon-chalk-white" style="font-size: 23px; line-height: 0.96; letter-spacing: 0.5px;">
+            PERFORMANCE
+            <br>
+            SUMMARY
+          </div>
+        </div>
+
+        <div style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 8px; font-size: 11px; font-weight: 700;">
+            <span class="crayon-sun-text">COMPLETED</span>
+            <div style="height: 10px; background: #262247; border: 1.5px solid #fff8ee; border-radius: 4px; overflow: hidden;">
+              <div id="summaryDoneBar" class="smooth-progress-fill" style="background: var(--crayon-lime);"></div>
+            </div>
+            <span id="summaryDoneNum" class="crayon-chalk-white" style="text-align: right;">0</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 8px; font-size: 11px; font-weight: 700;">
+            <span class="crayon-chalk-white">REMAINING</span>
+            <div style="height: 10px; background: #262247; border: 1.5px solid #fff8ee; border-radius: 4px; overflow: hidden;">
+              <div id="summaryRemainingBar" class="smooth-progress-fill" style="background: var(--crayon-lavender);"></div>
+            </div>
+            <span id="summaryRemainingNum" class="crayon-chalk-white" style="text-align: right;">1365</span>
+          </div>
+
+          <div
+            id="streakPulseBox"
+            style="display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 8px; font-size: 11px; font-weight: 700;"
+          >
+            <span class="crayon-emerald-text">STREAK</span>
+            <div style="height: 10px; background: #262247; border: 1.5px solid #fff8ee; border-radius: 4px; overflow: hidden;">
+              <div id="summaryStreakBar" class="smooth-progress-fill" style="background: var(--crayon-orange);"></div>
+            </div>
+            <span id="summaryStreakNum" class="crayon-chalk-white" style="text-align: right;">0d</span>
+          </div>
+        </div>
+
+        <div
+          class="crayon-chalk-white"
+          style="position: relative; z-index: 2; font-size: 10px; border-top: 1px dashed #5d5596; padding-top: 6px;"
+        >
+          Auto-saved locally in browser storage. Import or export JSON backup anytime.
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div
+    style="
+      background: var(--crayon-yellow);
+      border: 3px solid #14122b;
+      border-radius: 12px 16px 11px 15px;
+      box-shadow: 6px 6px 0 rgba(20,17,46,0.88);
+      filter: url(#wax-crayon-grain);
+      padding: 20px;
+      max-width: 390px;
+      width: 100%;
+    "
+  >
+    <div id="confirmTitle" class="font-anton crayon-ink-text" style="font-size: 24px; margin-bottom: 8px;"></div>
+    <p id="confirmMessage" class="crayon-ink-text" style="font-size: 13px; font-weight: 700; margin-bottom: 16px;"></p>
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" class="util-btn" id="cancelModalBtn">Cancel</button>
+      <button type="button" class="util-btn danger" id="confirmModalBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toastPill" class="toast-pill" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "gate_cse_pyq_quest_2026";
+  const YEARS = Array.from({ length: 21 }, (_, idx) => 2006 + idx);
+  const DEFAULT_QUESTIONS = 65;
+  const XP_PER_QUESTION = 10;
+
+  const ERAS = [
+    { id: "all", label: "ALL (2006–26)" },
+    { id: "recent", label: "RECENT (2020–26)" },
+    { id: "mid", label: "MID (2013–19)" },
+    { id: "classic", label: "CLASSIC (2006–12)" }
+  ];
+
+  const MISSION_DEFS = [
+    {
+      id: "first",
+      glyph: "✦",
+      title: "First Checkpoint",
+      description: "Complete your first PYQ.",
+      reward: 50,
+      check: (ctx) => ctx.allCompleted >= 1
+    },
+    {
+      id: "25",
+      glyph: "◈",
+      title: "25 Questions Cleared",
+      description: "Complete 25 questions.",
+      reward: 100,
+      check: (ctx) => ctx.allCompleted >= 25
+    },
+    {
+      id: "100",
+      glyph: "▣",
+      title: "Century Milestone",
+      description: "Complete 100 questions.",
+      reward: 200,
+      check: (ctx) => ctx.allCompleted >= 100
+    },
+    {
+      id: "fiveyears",
+      glyph: "⌁",
+      title: "Time Traveller",
+      description: "Complete questions from 5 different years.",
+      reward: 150,
+      check: (ctx) => ctx.yearsExplored >= 5
+    },
+    {
+      id: "500",
+      glyph: "⬡",
+      title: "Half-Thousand Club",
+      description: "Complete 500 questions.",
+      reward: 350,
+      check: (ctx) => ctx.allCompleted >= 500
+    },
+    {
+      id: "paper",
+      glyph: "★",
+      title: "Paper Finisher",
+      description: "Complete every question in one paper.",
+      reward: 250,
+      check: (ctx) => ctx.hasFullPaper
+    }
+  ];
+
+  function createDefaultData() {
+    const papers = {};
+    YEARS.forEach((year) => {
+      papers[`${year}|Set 1`] = DEFAULT_QUESTIONS;
+    });
+    return {
+      completed: {},
+      papers,
+      activity: [],
+      claimedMissions: []
+    };
+  }
+
+  function normalizeImportedPayload(parsed) {
+    const defaults = createDefaultData();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Invalid backup JSON structure.");
+    }
+
+    const hasValidField =
+      "completed" in parsed ||
+      "papers" in parsed ||
+      "activity" in parsed ||
+      "claimedMissions" in parsed;
+
+    if (!hasValidField) {
+      throw new Error("Backup JSON is missing PYQ Quest fields.");
+    }
+
+    const sanitizedCompleted = {};
+    if (parsed.completed && typeof parsed.completed === "object" && !Array.isArray(parsed.completed)) {
+      Object.entries(parsed.completed).forEach(([k, v]) => {
+        if (typeof k === "string" && Boolean(v)) {
+          sanitizedCompleted[k] = true;
+        }
+      });
+    }
+
+    const sanitizedPapers = Object.assign({}, defaults.papers);
+    if (parsed.papers && typeof parsed.papers === "object" && !Array.isArray(parsed.papers)) {
+      Object.entries(parsed.papers).forEach(([k, v]) => {
+        const num = Number(v);
+        if (typeof k === "string" && Number.isFinite(num) && num > 0 && num <= 200) {
+          sanitizedPapers[k] = Math.floor(num);
+        }
+      });
+    }
+
+    const sanitizedActivity = Array.isArray(parsed.activity)
+      ? Array.from(new Set(parsed.activity.filter((item) => typeof item === "string" && item.trim().length > 0)))
+      : [];
+
+    const validMissionIds = new Set(MISSION_DEFS.map((m) => m.id));
+    const sanitizedMissions = Array.isArray(parsed.claimedMissions)
+      ? Array.from(new Set(parsed.claimedMissions.filter((id) => validMissionIds.has(id))))
+      : [];
+
+    return {
+      completed: sanitizedCompleted,
+      papers: sanitizedPapers,
+      activity: sanitizedActivity,
+      claimedMissions: sanitizedMissions
+    };
+  }
+
+  function loadPersistedData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultData();
+      return normalizeImportedPayload(JSON.parse(raw));
+    } catch (err) {
+      console.error("Failed to load GATE PYQ data from localStorage:", err);
+      return createDefaultData();
+    }
+  }
+
+  function todayKey(date) {
+    const d = date || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function matchesEra(year, era) {
+    if (era === "recent") return year >= 2020 && year <= 2026;
+    if (era === "mid") return year >= 2013 && year <= 2019;
+    if (era === "classic") return year >= 2006 && year <= 2012;
+    return true;
+  }
+
+  function computeStreak(activityList) {
+    const activeSet = new Set(activityList || []);
+    const cursor = new Date();
+    cursor.setHours(0, 0, 0, 0);
+
+    if (!activeSet.has(todayKey(cursor))) {
+      cursor.setDate(cursor.getDate() - 1);
+      if (!activeSet.has(todayKey(cursor))) {
+        return 0;
+      }
+    }
+
+    let streak = 0;
+    while (activeSet.has(todayKey(cursor))) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
+  }
+
+  function getRankTitle(level) {
+    if (level >= 20) return "GATE GRANDMASTER";
+    if (level >= 10) return "GATE SPECIALIST";
+    if (level >= 5) return "PYQ VETERAN";
+    return "ROOKIE ANALYST";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  let data = loadPersistedData();
+  let selectedYear = 2026;
+  let selectedPaper = "Set 1";
+  let selectedEra = "all";
+  let pendingAction = null;
+  let toastTimer = null;
+  let mountedBars = false;
+
+  const counterAnim = {
+    completed: { current: 0, target: 0 },
+    percentage: { current: 0, target: 0 },
+    xp: { current: 0, target: 0 },
+    paper: { current: 0, target: 0 }
+  };
+  let counterRafId = null;
+  let prevPulse = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const el = $("toastPill");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove("show");
+    }, 2500);
+  }
+
+  function persistData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      $("saveLabel").textContent = "● SAVED LOCALLY";
+    } catch (err) {
+      console.error("Failed to save GATE PYQ data:", err);
+      $("saveLabel").textContent = "● SAVE FAILED";
+    }
+  }
+
+  function getPapersForYear(year) {
+    const prefix = `${year}|`;
+    return Object.keys(data.papers)
+      .filter((k) => k.startsWith(prefix))
+      .map((k) => k.slice(prefix.length))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  }
+
+  function getFilteredYearsDesc() {
+    const list = YEARS.slice().reverse().filter((y) => matchesEra(y, selectedEra));
+    return list.length > 0 ? list : YEARS.slice().reverse();
+  }
+
+  function computeMetrics() {
+    const allCompleted = Object.values(data.completed).filter(Boolean).length;
+    const totalQuestions = Object.values(data.papers).reduce(
+      (sum, n) => sum + (Number(n) || DEFAULT_QUESTIONS),
+      0
+    );
+
+    const perYearCompleted = {};
+    const perYearTotal = {};
+    YEARS.forEach((y) => {
+      perYearCompleted[y] = 0;
+      const yPapers = Object.keys(data.papers).filter((k) => k.startsWith(`${y}|`));
+      perYearTotal[y] = yPapers.reduce(
+        (acc, key) => acc + (Number(data.papers[key]) || DEFAULT_QUESTIONS),
+        0
+      );
+    });
+
+    Object.entries(data.completed).forEach(([qKey, isDone]) => {
+      if (!isDone) return;
+      const [yStr] = qKey.split("|");
+      const yNum = Number(yStr);
+      if (perYearCompleted[yNum] !== undefined) {
+        perYearCompleted[yNum] += 1;
+      }
+    });
+
+    const yearsExplored = YEARS.filter((y) => perYearCompleted[y] > 0).length;
+
+    const hasFullPaper = Object.entries(data.papers).some(([pKey, qCount]) => {
+      const totalInPaper = Number(qCount) || DEFAULT_QUESTIONS;
+      const prefix = `${pKey}|`;
+      let doneInPaper = 0;
+      for (let q = 1; q <= totalInPaper; q++) {
+        if (data.completed[`${prefix}${q}`]) doneInPaper += 1;
+      }
+      return totalInPaper > 0 && doneInPaper >= totalInPaper;
+    });
+
+    const ctx = { allCompleted, yearsExplored, hasFullPaper };
+    const newlyClaimed = [];
+    MISSION_DEFS.forEach((m) => {
+      if (m.check(ctx) && !data.claimedMissions.includes(m.id)) {
+        newlyClaimed.push(m);
+      }
+    });
+
+    if (newlyClaimed.length > 0) {
+      data.claimedMissions = Array.from(
+        new Set([...data.claimedMissions, ...newlyClaimed.map((m) => m.id)])
+      );
+      persistData();
+      showToast(`MISSION UNLOCKED: ${newlyClaimed.map((m) => m.title).join(", ")}`);
+    }
+
+    const missionXP = data.claimedMissions.reduce((sum, id) => {
+      const found = MISSION_DEFS.find((m) => m.id === id);
+      return sum + (found ? found.reward : 0);
+    }, 0);
+
+    const totalXP = allCompleted * XP_PER_QUESTION + missionXP;
+    const level = Math.floor(totalXP / 100) + 1;
+    const currentLevelXP = totalXP % 100;
+    const percentage = totalQuestions > 0 ? Math.round((allCompleted / totalQuestions) * 100) : 0;
+    const streak = computeStreak(data.activity);
+
+    const currentPaperKey = `${selectedYear}|${selectedPaper}`;
+    const currentPaperTotal = Number(data.papers[currentPaperKey]) || DEFAULT_QUESTIONS;
+    let currentPaperCompleted = 0;
+    for (let q = 1; q <= currentPaperTotal; q++) {
+      if (data.completed[`${currentPaperKey}|${q}`]) currentPaperCompleted += 1;
+    }
+
+    const activitySet = new Set(data.activity || []);
+    const weeklyDays = [];
+    let recentActiveDays = 0;
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - offset);
+      const key = todayKey(d);
+      const active = activitySet.has(key);
+      if (active) recentActiveDays += 1;
+      weeklyDays.push({
+        key,
+        label: d.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 3).toUpperCase(),
+        active,
+        isToday: offset === 0
+      });
+    }
+
+    return {
+      allCompleted,
+      totalQuestions,
+      perYearCompleted,
+      perYearTotal,
+      yearsExplored,
+      hasFullPaper,
+      totalXP,
+      level,
+      currentLevelXP,
+      percentage,
+      streak,
+      currentPaperTotal,
+      currentPaperCompleted,
+      weeklyDays,
+      recentActiveDays
+    };
+  }
+
+  function animateCountersTo(targets) {
+    const startValues = {
+      completed: counterAnim.completed.current,
+      percentage: counterAnim.percentage.current,
+      xp: counterAnim.xp.current,
+      paper: counterAnim.paper.current
+    };
+
+    counterAnim.completed.target = targets.completed;
+    counterAnim.percentage.target = targets.percentage;
+    counterAnim.xp.target = targets.xp;
+    counterAnim.paper.target = targets.paper;
+
+    if (counterRafId) cancelAnimationFrame(counterRafId);
+    const startTime = performance.now();
+    const duration = 450;
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+
+      counterAnim.completed.current = Math.round(
+        startValues.completed + (targets.completed - startValues.completed) * eased
+      );
+      counterAnim.percentage.current = Math.round(
+        startValues.percentage + (targets.percentage - startValues.percentage) * eased
+      );
+      counterAnim.xp.current = Math.round(
+        startValues.xp + (targets.xp - startValues.xp) * eased
+      );
+      counterAnim.paper.current = Math.round(
+        startValues.paper + (targets.paper - startValues.paper) * eased
+      );
+
+      $("animCompletedVal").textContent = counterAnim.completed.current.toLocaleString();
+      $("animPercentageVal").textContent = `${counterAnim.percentage.current}%`;
+      $("animXpVal").textContent = counterAnim.xp.current.toLocaleString();
+      $("activePaperSolvedText").innerHTML =
+        `active paper<br>${counterAnim.paper.current}/${targets.paperTotal} solved`;
+
+      if (t < 1) {
+        counterRafId = requestAnimationFrame(step);
+      } else {
+        counterAnim.completed.current = targets.completed;
+        counterAnim.percentage.current = targets.percentage;
+        counterAnim.xp.current = targets.xp;
+        counterAnim.paper.current = targets.paper;
+      }
+    }
+
+    counterRafId = requestAnimationFrame(step);
+  }
+
+  function triggerPulse(elId) {
+    const el = $(elId);
+    if (!el) return;
+    el.classList.remove("pulse-glow");
+    void el.offsetWidth;
+    el.classList.add("pulse-glow");
+  }
+
+  function render() {
+    const filteredYears = getFilteredYearsDesc();
+    if (!filteredYears.includes(selectedYear)) {
+      selectedYear = filteredYears[0];
+    }
+
+    const papersForYear = getPapersForYear(selectedYear);
+    if (papersForYear.length > 0 && !papersForYear.includes(selectedPaper)) {
+      selectedPaper = papersForYear[0];
+    }
+
+    const m = computeMetrics();
+    const remainingCount = Math.max(0, m.totalQuestions - m.allCompleted);
+    const paperPct = m.currentPaperTotal > 0
+      ? Math.min(100, (m.currentPaperCompleted / m.currentPaperTotal) * 100)
+      : 0;
+    const yearStr = String(selectedYear);
+
+    if (prevPulse) {
+      if (m.totalXP > prevPulse.xp) triggerPulse("xpPulseBox");
+      if (m.currentPaperCompleted > prevPulse.paper) triggerPulse("paperPulseBox");
+      if (m.streak > prevPulse.streak) triggerPulse("streakPulseBox");
+    }
+    prevPulse = { xp: m.totalXP, paper: m.currentPaperCompleted, streak: m.streak };
+
+    $("eraPillsContainer").innerHTML = ERAS.map((era) => {
+      const active = selectedEra === era.id;
+      return `
+        <button
+          type="button"
+          data-era="${era.id}"
+          style="
+            border: 2px solid #14122b;
+            border-radius: 7px 10px 8px 9px;
+            background: ${active ? "var(--crayon-charcoal)" : "var(--crayon-white-chalk)"};
+            color: ${active ? "#38f5d6" : "#14122b"};
+            padding: 4px 9px;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 rgba(20,17,46,0.78);
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          ${escapeHtml(era.label)}
+        </button>
+      `;
+    }).join("");
+
+    $("eraPillsContainer").querySelectorAll("button[data-era]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedEra = btn.dataset.era;
+        render();
+      });
+    });
+
+    $("lvlProgressLabel").textContent = `LVL ${m.level} PROGRESS`;
+    $("lvlXpFraction").textContent = `${m.currentLevelXP} / 100 XP`;
+    $("lvlProgressBar").style.width = mountedBars ? `${m.currentLevelXP}%` : "0%";
+
+    $("topStreakText").textContent = `${m.streak}D STREAK`;
+    $("totalQuestionsSub").textContent = `Of ${m.totalQuestions.toLocaleString()} total`;
+    $("yearsExploredVal").textContent = `${m.yearsExplored}/21`;
+    $("yearsStreakSub").textContent = `${m.streak} days active`;
+    $("recentActiveDaysLabel").textContent = `${m.recentActiveDays}/7 ACTIVE`;
+
+    $("weeklyCrayonCols").innerHTML = m.weeklyDays.map((day) => {
+      const h = mountedBars ? (day.active ? "54px" : "18px") : "6px";
+      return `
+        <div class="weekly-col-wrap">
+          <div class="weekly-stack-bar" style="height: ${h};">
+            <div class="weekly-band-1"></div>
+            <div class="weekly-band-2"></div>
+            <div class="weekly-band-3"></div>
+            <div class="weekly-band-4"></div>
+          </div>
+          <span
+            style="
+              font-size: 8.5px;
+              font-weight: 800;
+              background: ${day.isToday ? "#14122b" : "transparent"};
+              color: ${day.isToday ? "#38f5d6" : "#14122b"};
+              padding: ${day.isToday ? "1px 4px" : "0"};
+              border-radius: 4px;
+            "
+          >
+            ${day.label}
+          </span>
+        </div>
+      `;
+    }).join("");
+
+    $("rankTitleLabel").textContent = getRankTitle(m.level);
+    $("levelBadgeLabel").textContent = `LVL ${String(m.level).padStart(2, "0")}`;
+    $("nextLevelXpVal").textContent = `${100 - m.currentLevelXP} XP`;
+    $("nextLevelSub").textContent = `TO LVL ${m.level + 1}`;
+    $("claimedMissionsVal").textContent = `${data.claimedMissions.length}/${MISSION_DEFS.length}`;
+
+    $("yearSelect").innerHTML = filteredYears
+      .map((yr) => `<option value="${yr}" ${yr === selectedYear ? "selected" : ""}>YEAR ${yr}</option>`)
+      .join("");
+
+    $("paperSelect").innerHTML = papersForYear
+      .map((p) => `<option value="${escapeHtml(p)}" ${p === selectedPaper ? "selected" : ""}>${escapeHtml(p)}</option>`)
+      .join("");
+
+    const hasSet2 = papersForYear.includes("Set 2");
+    $("addSet2Btn").disabled = hasSet2;
+    $("addSet2Btn").textContent = hasSet2 ? "✓ Set 2 Added" : "+ Add Set 2";
+    $("activePaperSubLabel").textContent = `${selectedYear} · ${selectedPaper}`;
+
+    $("archiveHeadline").innerHTML =
+      `THE GATE CSE<br>ARCHIVE OF <span class="crayon-emerald-text">*</span><br>${m.currentPaperTotal} QUESTIONS`;
+    $("currentPaperPill").textContent = selectedPaper.toUpperCase();
+    $("pixelYearSplit").innerHTML = `${yearStr.slice(0, 2)}—<br>${yearStr.slice(2, 4)}`;
+    $("checklistMetaLeft").textContent = `01 / QUESTION CHECKLIST (${selectedYear} · ${selectedPaper})`;
+    $("checklistMetaRight").textContent =
+      `${m.currentPaperCompleted} / ${m.currentPaperTotal} COMPLETED (${Math.round(paperPct)}%)`;
+    $("paperProgressBar").style.width = mountedBars ? `${paperPct}%` : "0%";
+
+    let qHtml = "";
+    for (let qNum = 1; qNum <= m.currentPaperTotal; qNum++) {
+      const inputId = `q-${selectedYear}-${selectedPaper}-${qNum}`;
+      const checked = Boolean(data.completed[`${selectedYear}|${selectedPaper}|${qNum}`]);
+      qHtml += `
+        <div class="bombay-q-cell">
+          <input
+            id="${inputId}"
+            type="checkbox"
+            data-q="${qNum}"
+            ${checked ? "checked" : ""}
+          >
+          <label for="${inputId}" title="${selectedYear} ${escapeHtml(selectedPaper)} Q${qNum}">
+            Q${qNum}
+          </label>
+        </div>
+      `;
+    }
+    $("bombayQuestionGrid").innerHTML = qHtml;
+
+    $("bombayQuestionGrid").querySelectorAll("input[data-q]").forEach((inp) => {
+      inp.addEventListener("change", (ev) => {
+        const qNum = Number(ev.target.dataset.q);
+        const qKey = `${selectedYear}|${selectedPaper}|${qNum}`;
+        if (ev.target.checked) {
+          if (!data.completed[qKey]) {
+            data.completed[qKey] = true;
+            const today = todayKey();
+            if (!data.activity.includes(today)) {
+              data.activity.push(today);
+            }
+            showToast(`${selectedYear} ${selectedPaper} Q${qNum} · +10 XP`);
+          }
+        } else {
+          delete data.completed[qKey];
+          showToast(`Q${qNum} UNMARKED · 10 XP REMOVED`);
+        }
+        persistData();
+        render();
+      });
+    });
+
+    $("missionsDoneBadge").textContent = `${data.claimedMissions.length} / ${MISSION_DEFS.length} DONE`;
+    $("missionsListContainer").innerHTML = MISSION_DEFS.map((mission) => {
+      const done = data.claimedMissions.includes(mission.id);
+      return `
+        <div
+          class="${done ? "ach-pop" : ""}"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: ${done ? "var(--crayon-lime)" : "var(--crayon-white-chalk)"};
+            border: 2px solid #14122b;
+            border-radius: 8px 11px 8px 10px;
+            padding: 6px 9px;
+            box-shadow: 2px 2px 0 rgba(20,17,46,0.78);
+            filter: url(#wax-crayon-grain);
+          "
+        >
+          <span
+            class="crayon-sun-text"
+            style="
+              width: 24px;
+              height: 24px;
+              background: var(--crayon-charcoal);
+              border-radius: 6px;
+              display: grid;
+              place-items: center;
+              font-size: 12px;
+              flex-shrink: 0;
+            "
+          >
+            ${mission.glyph}
+          </span>
+          <div style="flex: 1; min-width: 0;">
+            <div class="crayon-ink-text" style="font-size: 11px; font-weight: 800; text-transform: uppercase;">
+              ${escapeHtml(mission.title)}
+            </div>
+            <div style="font-size: 10px; color: #362e5e;">${escapeHtml(mission.description)}</div>
+          </div>
+          <span
+            style="
+              background: ${done ? "var(--crayon-charcoal)" : "var(--crayon-yellow)"};
+              color: ${done ? "#38f5d6" : "#14122b"};
+              border: 1.5px solid #14122b;
+              border-radius: 6px;
+              padding: 2px 6px;
+              font-size: 10px;
+              font-weight: 800;
+              white-space: nowrap;
+            "
+          >
+            ${done ? "✓" : `+${mission.reward}`}
+          </span>
+        </div>
+      `;
+    }).join("");
+
+    const achievementsList = [
+      { label: "First Tick", badge: "✦", unlocked: m.allCompleted >= 1 },
+      { label: "25 PYQs", badge: "◈", unlocked: m.allCompleted >= 25 },
+      { label: "100 PYQs", badge: "▣", unlocked: m.allCompleted >= 100 },
+      { label: "5 Years Explored", badge: "⌁", unlocked: m.yearsExplored >= 5 },
+      { label: "500 PYQs", badge: "⬡", unlocked: m.allCompleted >= 500 },
+      { label: "Full Paper", badge: "★", unlocked: m.hasFullPaper }
+    ];
+
+    const unlockedCount = achievementsList.filter((a) => a.unlocked).length;
+    $("achievementsHeading").textContent = `★ UNLOCKED ACHIEVEMENTS (${unlockedCount}/${achievementsList.length})`;
+    $("achievementsListContainer").innerHTML = achievementsList.map((ach) => `
+      <span
+        class="${ach.unlocked ? "ach-pop" : ""}"
+        style="
+          border: 2px solid ${ach.unlocked ? "#38f5d6" : "#5d5596"};
+          border-radius: 7px 10px 8px 9px;
+          background: ${ach.unlocked ? "var(--crayon-neon-green)" : "var(--crayon-charcoal)"};
+          color: ${ach.unlocked ? "#111826" : "#9c94c9"};
+          padding: 4px 8px;
+          font-size: 10.5px;
+          font-weight: 800;
+          text-transform: uppercase;
+          filter: url(#wax-crayon-grain);
+        "
+      >
+        ${ach.unlocked ? `✓ ${ach.badge} ` : `◇ ${ach.badge} `}${escapeHtml(ach.label)}
+      </span>
+    `).join("");
+
+    $("sealActiveYears").textContent = `${m.yearsExplored}/21`;
+    $("lokerYearGrid").innerHTML = filteredYears.map((yr) => {
+      const done = m.perYearCompleted[yr] || 0;
+      const tot = m.perYearTotal[yr] || DEFAULT_QUESTIONS;
+      const pct = tot > 0 ? Math.min(100, (done / tot) * 100) : 0;
+      const isSel = yr === selectedYear;
+      const paperCount = getPapersForYear(yr).length;
+
+      return `
+        <button
+          type="button"
+          data-year-tile="${yr}"
+          class="loker-year-btn ${isSel ? "active-yr" : ""}"
+        >
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="font-anton" style="font-size: 16px; line-height: 1;">${yr}</span>
+            <span style="font-size: 9.5px; font-weight: 800;">${done}/${tot}</span>
+          </div>
+          <div
+            style="
+              height: 5px;
+              background: ${isSel ? "#14122b" : "#e5d5eb"};
+              border: 1px solid #14122b;
+              margin-top: 5px;
+              overflow: hidden;
+            "
+          >
+            <div
+              class="smooth-progress-fill"
+              style="
+                width: ${mountedBars ? `${pct}%` : "0%"};
+                background: ${isSel ? "#fff238" : "#ff5da2"};
+              "
+            ></div>
+          </div>
+          <div style="font-size: 8.5px; font-weight: 700; margin-top: 3px; opacity: 0.9;">
+            ${paperCount} PAPER${paperCount > 1 ? "S" : ""}
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    $("lokerYearGrid").querySelectorAll("button[data-year-tile]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const yr = Number(btn.dataset.yearTile);
+        selectedYear = yr;
+        const yrPapers = getPapersForYear(yr);
+        if (yrPapers.length > 0) selectedPaper = yrPapers[0];
+        render();
+        $("checklistSection").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    $("yearBarsScroll").innerHTML = YEARS.slice().reverse().map((yr) => {
+      const done = m.perYearCompleted[yr] || 0;
+      const tot = m.perYearTotal[yr] || DEFAULT_QUESTIONS;
+      const pct = tot > 0 ? (done / tot) * 100 : 0;
+
+      return `
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 42px 1fr 30px;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 0;
+            font-size: 11px;
+            font-weight: 700;
+          "
+        >
+          <span class="crayon-ink-text">${yr}</span>
+          <div
+            style="
+              height: 8px;
+              background: var(--crayon-white-chalk);
+              border: 1.5px solid #14122b;
+              border-radius: 4px;
+              overflow: hidden;
+              filter: url(#wax-crayon-grain);
+            "
+          >
+            <div
+              class="smooth-progress-fill"
+              style="width: ${mountedBars ? `${pct}%` : "0%"}; background: var(--crayon-blue);"
+            ></div>
+          </div>
+          <span class="crayon-ink-text" style="text-align: right;">${done}</span>
+        </div>
+      `;
+    }).join("");
+
+    $("summaryDoneBar").style.width = mountedBars ? `${m.percentage}%` : "0%";
+    $("summaryDoneNum").textContent = String(m.allCompleted);
+    $("summaryRemainingBar").style.width = mountedBars ? `${100 - m.percentage}%` : "0%";
+    $("summaryRemainingNum").textContent = String(remainingCount);
+    $("summaryStreakBar").style.width = mountedBars ? `${Math.min(100, (m.streak / 7) * 100)}%` : "0%";
+    $("summaryStreakNum").textContent = `${m.streak}d`;
+
+    animateCountersTo({
+      completed: m.allCompleted,
+      percentage: m.percentage,
+      xp: m.totalXP,
+      paper: m.currentPaperCompleted,
+      paperTotal: m.currentPaperTotal
+    });
+  }
+
+  $("yearSelect").addEventListener("change", (ev) => {
+    selectedYear = Number(ev.target.value);
+    const yrPapers = getPapersForYear(selectedYear);
+    if (yrPapers.length > 0) selectedPaper = yrPapers[0];
+    render();
+  });
+
+  $("paperSelect").addEventListener("change", (ev) => {
+    selectedPaper = ev.target.value;
+    render();
+  });
+
+  $("addSet2Btn").addEventListener("click", () => {
+    const key = `${selectedYear}|Set 2`;
+    if (data.papers[key]) return;
+    data.papers[key] = DEFAULT_QUESTIONS;
+    selectedPaper = "Set 2";
+    persistData();
+    render();
+    showToast(`${selectedYear} SET 2 ADDED`);
+  });
+
+  $("clearPaperBtn").addEventListener("click", () => {
+    pendingAction = "clear";
+    $("confirmTitle").textContent = `CLEAR ${selectedYear} ${selectedPaper}?`;
+    $("confirmMessage").textContent = "All ticked questions in this paper will be reset to pending.";
+    $("confirmModal").classList.add("open");
+  });
+
+  $("resetBtn").addEventListener("click", () => {
+    pendingAction = "reset";
+    $("confirmTitle").textContent = "RESET ENTIRE QUEST?";
+    $("confirmMessage").textContent = "This clears all ticked PYQs, earned XP, missions, and streak history.";
+    $("confirmModal").classList.add("open");
+  });
+
+  $("cancelModalBtn").addEventListener("click", () => {
+    pendingAction = null;
+    $("confirmModal").classList.remove("open");
+  });
+
+  $("confirmModalBtn").addEventListener("click", () => {
+    if (pendingAction === "clear") {
+      const prefix = `${selectedYear}|${selectedPaper}|`;
+      const filteredCompleted = {};
+      Object.entries(data.completed).forEach(([k, v]) => {
+        if (!k.startsWith(prefix)) filteredCompleted[k] = v;
+      });
+      data.completed = filteredCompleted;
+      persistData();
+      render();
+      showToast(`CLEARED ${selectedYear} ${selectedPaper} TICKS`);
+    } else if (pendingAction === "reset") {
+      data = createDefaultData();
+      selectedYear = 2026;
+      selectedPaper = "Set 1";
+      selectedEra = "all";
+      persistData();
+      render();
+      showToast("QUEST RESET TO 2006–2026 DEFAULT");
+    }
+    pendingAction = null;
+    $("confirmModal").classList.remove("open");
+  });
+
+  $("exportBackupBtn").addEventListener("click", () => {
+    try {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "gate-cse-pyq-backup.json";
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      URL.revokeObjectURL(url);
+      showToast("BACKUP EXPORTED (JSON)");
+    } catch (err) {
+      console.error("Export failed:", err);
+      showToast("EXPORT FAILED");
+    }
+  });
+
+  $("importBackupBtn").addEventListener("click", () => {
+    $("importFileInput").click();
+  });
+
+  $("importFileInput").addEventListener("change", (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        data = normalizeImportedPayload(parsed);
+        selectedYear = 2026;
+        selectedPaper = "Set 1";
+        selectedEra = "all";
+        persistData();
+        render();
+        const solvedCount = Object.values(data.completed).filter(Boolean).length;
+        showToast(`BACKUP IMPORTED · ${solvedCount} SOLVED PYQS RESTORED`);
+      } catch (err) {
+        console.error("Import backup failed:", err);
+        showToast("INVALID JSON BACKUP FILE");
+      }
+    };
+    reader.onerror = () => {
+      showToast("ERROR READING BACKUP FILE");
+    };
+    reader.readAsText(file);
+  });
+
+  requestAnimationFrame(() => {
+    mountedBars = true;
+    render();
+  });
+})();
+</script>
+
+</body>
+</html>
